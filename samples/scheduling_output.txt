@@ -1,0 +1,112 @@
+=== CPU Scheduling Simulator ===
+Enter number of processes: 4
+
+Process P1
+  Arrival time: 0
+  Burst time  : 7
+
+Process P2
+  Arrival time: 2
+  Burst time  : 4
+
+Process P3
+  Arrival time: 4
+  Burst time  : 1
+
+Process P4
+  Arrival time: 5
+  Burst time  : 4
+
+Choose an algorithm:
+  1. First Come First Serve (non-preemptive)
+  2. Shortest Job First (non-preemptive)
+  3. Shortest Remaining Time First (preemptive SJF)
+  4. Round Robin (preemptive)
+  5. Run all and compare
+Enter choice (1-5): 5
+Enter time quantum: 2
+
+================================================================================
+                         First Come First Serve (FCFS)
+================================================================================
+
+Gantt Chart:
++----+----+----+----+
+| P1 | P2 | P3 | P4 |
++----+----+----+----+
+0    7    11   12   16
+
+Process    Arrival   Burst  Completion  Turnaround  Waiting
+P1               0       7           7           7        0
+P2               2       4          11           9        5
+P3               4       1          12           8        7
+P4               5       4          16          11        7
+
+Average Waiting Time    : 4.75
+Average Turnaround Time : 8.75
+
+================================================================================
+                    Shortest Job First (Non-Preemptive SJF)
+================================================================================
+
+Gantt Chart:
++----+----+----+----+
+| P1 | P3 | P2 | P4 |
++----+----+----+----+
+0    7    8    12   16
+
+Process    Arrival   Burst  Completion  Turnaround  Waiting
+P1               0       7           7           7        0
+P2               2       4          12          10        6
+P3               4       1           8           4        3
+P4               5       4          16          11        7
+
+Average Waiting Time    : 4.00
+Average Turnaround Time : 8.00
+
+================================================================================
+                 Shortest Remaining Time First (Preemptive SJF)
+================================================================================
+
+Gantt Chart:
++----+----+----+----+----+----+
+| P1 | P2 | P3 | P2 | P4 | P1 |
++----+----+----+----+----+----+
+0    2    4    5    7    11   16
+
+Process    Arrival   Burst  Completion  Turnaround  Waiting
+P1               0       7          16          16        9
+P2               2       4           7           5        1
+P3               4       1           5           1        0
+P4               5       4          11           6        2
+
+Average Waiting Time    : 3.00
+Average Turnaround Time : 7.00
+
+================================================================================
+                           Round Robin (Quantum = 2)
+================================================================================
+
+Gantt Chart:
++----+----+----+----+----+----+----+----+----+
+| P1 | P2 | P1 | P3 | P2 | P4 | P1 | P4 | P1 |
++----+----+----+----+----+----+----+----+----+
+0    2    4    6    7    9    11   13   15   16
+
+Process    Arrival   Burst  Completion  Turnaround  Waiting
+P1               0       7          16          16        9
+P2               2       4           9           7        3
+P3               4       1           7           3        2
+P4               5       4          15          10        6
+
+Average Waiting Time    : 5.00
+Average Turnaround Time : 9.00
+
+================================================================================
+                                   Comparison
+================================================================================
+Algorithm                                            Avg Waiting  Avg Turnaround
+First Come First Serve (FCFS)                               4.75            8.75
+Shortest Job First (Non-Preemptive SJF)                     4.00            8.00
+Shortest Remaining Time First (Preemptive SJF)              3.00            7.00
+Round Robin (Quantum = 2)                                   5.00            9.00
